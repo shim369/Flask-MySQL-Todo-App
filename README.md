@@ -11,6 +11,12 @@ Each task has a name and a URL.
 | Database | MySQL (PyMySQL) / Flask-SQLAlchemy / Flask-Migrate (Alembic) |
 | Views | Jinja2 templates |
 
+## Screenshots
+
+| Task list | Add a task |
+|---|---|
+| ![Task list page](docs/images/list.png) | ![Add task page](docs/images/add.png) |
+
 ## Routes
 
 | Method | Path | Description |
@@ -33,6 +39,7 @@ models/task.py    Task model
 migrations/       Alembic migrations
 templates/        Jinja2 templates
 static/           CSS, JavaScript and Lottie animations
+docs/images/      Screenshots for the README
 ```
 
 ## Getting started

@@ -11,6 +11,12 @@ Flask・Flask-SQLAlchemy・MySQL で、アプリケーションファクトリ�
 | データベース | MySQL(PyMySQL)/ Flask-SQLAlchemy / Flask-Migrate(Alembic) |
 | ビュー | Jinja2 テンプレート |
 
+## 画面
+
+| やること一覧 | やることを追加 |
+|---|---|
+| ![やること一覧の画面](docs/images/list.png) | ![やることを追加する画面](docs/images/add.png) |
+
 ## ルート
 
 | メソッド | パス | 内容 |
@@ -33,6 +39,7 @@ models/task.py    Task モデル
 migrations/       Alembic のマイグレーション
 templates/        Jinja2 テンプレート
 static/           CSS・JavaScript・Lottieアニメーション
+docs/images/      README 用の画面キャプチャ
 ```
 
 ## 起動方法
