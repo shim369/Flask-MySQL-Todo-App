@@ -1,0 +1,10 @@
+<div class="field">
+  <label for="taskname">やることの名前</label>
+  <input type="text" id="taskname" name="taskname" value="{{ task.taskname if task else '' }}" maxlength="80" required aria-describedby="taskname-note">
+  <small id="taskname-note">80文字まで</small>
+</div>
+<div class="field">
+  <label for="url">URL</label>
+  <input type="url" id="url" name="url" value="{{ task.url if task else '' }}" maxlength="200" required placeholder="https://" aria-describedby="url-note">
+  <small id="url-note">開きたいページのアドレス。200文字まで</small>
+</div>

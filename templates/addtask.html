@@ -1,30 +1,29 @@
 {% extends 'layout.html' %}
+{% from '_icons.html' import icon, task_url %}
 
-{% block title %}
-Add Task Page | Flask Test
-{% endblock  %}
+{% block title %}{{ '追加しました' if data else 'やることを追加' }}{% endblock %}
 
 {% block content %}
-<div class="container py-5 h-100">
-    <div class="row d-flex justify-content-center align-items-center h-100">
-        <div class="col-lg-8 col-xl-6">
-            <div class="card rounded-3">
-                <div class="card-body p-4 p-md-5">
-                    <h2 class="mb-4 pb-2 pd-md-0 mb-md-5 px-md-2 text-center">Add Task</h2>
-                    <form action="/addtask" method="post">
-                        <div class="form-group">
-                            <input type="text" id="taskname" name="taskname" class="form-control" placeholder="taskname">
-                        </div>
-                        <div class="form-group mt-3">
-                            <input type="text" id="url" name="url" class="form-control" placeholder="url">
-                        </div>
-                        <div class="form-group mt-3 text-center">
-                        <button type="submit" class="btn btn-success">submit</button>
-                    </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+<div class="panel-wrap">
+  {% if data %}
+  <section class="panel panel--result">
+    <div class="result" role="status">
+      <div class="lottie lottie--added" data-lottie="{{ url_for('static', filename='lottie/task-added.json') }}" data-still="79" aria-hidden="true"></div>
+      <h1>追加しました</h1>
+      <p>{{ data.taskname }}<br>{{ task_url(data.url) }}</p>
     </div>
+    <a class="button" href="{{ url_for('main.add_task') }}">{{ icon('plus') }}つづけて追加</a>
+    <a class="text-link text-link--back" href="{{ url_for('main.index') }}">{{ icon('back') }}一覧にもどる</a>
+  </section>
+  {% else %}
+  <section class="panel">
+    <h1>やることを追加</h1>
+    <form class="task-form" action="{{ url_for('main.add_task') }}" method="post">
+      {% include '_form_fields.html' %}
+      <button class="button" type="submit">{{ icon('plus') }}追加する</button>
+      <a class="text-link text-link--back" href="{{ url_for('main.index') }}">{{ icon('back') }}一覧にもどる</a>
+    </form>
+  </section>
+  {% endif %}
 </div>
-{% endblock  %}
+{% endblock %}

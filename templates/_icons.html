@@ -1,0 +1,19 @@
+{% macro icon(name) -%}
+{%- set paths = {
+  'check': 'M5 13l5 5 9-11',
+  'plus': 'M12 5v14M5 12h14',
+  'pen': 'M4 20l1-4L16 5l3 3L8 19z',
+  'trash': 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  'external': 'M8 16L18 6M10 6h8v8',
+  'back': 'M19 12H5M11 6l-6 6 6 6'
+} -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ paths[name] }}"></path></svg>
+{%- endmacro %}
+
+{% macro task_url(url) -%}
+{%- if url.startswith(('http://', 'https://')) -%}
+<a class="task__url" href="{{ url }}" target="_blank" rel="noopener">{{ url.split('://', 1)[1] }}{{ icon('external') }}</a>
+{%- else -%}
+<span class="task__url">{{ url }}</span>
+{%- endif -%}
+{%- endmacro %}

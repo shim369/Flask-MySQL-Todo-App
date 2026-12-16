@@ -1,28 +1,65 @@
-{% extends 'layout.html' %} {% block title %} Flask Test {% endblock %} {% block
-content %}
-<div class="d-flex p-5">
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">Id</th>
-        <th scope="col">Task Name</th>
-        <th scope="col">Task URL</th>
-        <th scope="col">Actions</th>
-      </tr>
-    </thead>
-    <tbody class="table-group-divider">
+{% extends 'layout.html' %}
+{% from '_icons.html' import icon, task_url %}
+
+{% block title %}やること一覧{% endblock %}
+
+{% block content %}
+{% if data %}
+<section class="hero">
+  <div class="hero__text">
+    <h1>やることを、<br>ひとつずつ。</h1>
+    <p>やることの名前とURLを書きとめておくリストです。<br>思い出したときに、すぐ続きから始められます。</p>
+    <a class="button" href="{{ url_for('main.add_task') }}">{{ icon('plus') }}やることを追加</a>
+  </div>
+  <div class="hero__art">
+    <div class="lottie lottie--checklist" data-lottie="{{ url_for('static', filename='lottie/todo-checklist.json') }}" data-loop data-still="210" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="tasks" aria-labelledby="tasks-title">
+  <div class="tasks__inner">
+    <div class="tasks__head">
+      <h2 id="tasks-title">やること</h2>
+      <span>{{ data | length }}件</span>
+    </div>
+    <ol class="task-list">
       {% for item in data %}
-      <tr>
-        <th scope="row">{{ item.id }}</th>
-        <td>{{ item.taskname }}</td>
-        <td><a href="{{ item.url }}" target="_blank">{{ item.url }}</a></td>
-        <td>
-            <a href="/edittask/{{ item.id }}" class="btn btn-outline-success"><i class="bi bi-pencil-square"></i></a>
-            <button class="btn btn-outline-danger" onclick="confirmDelete('{{item.id}}')"><i class="bi bi-trash-fill"></i></button>
-        </td>
-      </tr>
+      <li class="task">
+        <span class="task__id">{{ item.id }}</span>
+        <div class="task__body">
+          <div class="task__text">
+            <div class="task__name">{{ item.taskname }}</div>
+            {{ task_url(item.url) }}
+          </div>
+          <div class="task__actions">
+            <a class="chip" href="{{ url_for('main.edit_task', id=item.id) }}" aria-label="「{{ item.taskname }}」を編集">{{ icon('pen') }}編集</a>
+            <form action="{{ url_for('main.delete_task', id=item.id) }}" method="post" data-delete="{{ item.taskname }}">
+              <button class="chip" type="submit" aria-label="「{{ item.taskname }}」を削除">{{ icon('trash') }}削除</button>
+            </form>
+          </div>
+        </div>
+      </li>
       {% endfor %}
-    </tbody>
-  </table>
-</div>
+    </ol>
+  </div>
+</section>
+
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+  <div class="lottie lottie--deleted" data-lottie="{{ url_for('static', filename='lottie/task-deleted.json') }}" data-manual aria-hidden="true"></div>
+  <h2 id="delete-title">このやることを削除しますか？</h2>
+  <p class="dialog__name" data-delete-name></p>
+  <p>削除すると、元にもどせません。</p>
+  <div class="dialog__actions">
+    <button class="button button--quiet" type="button" data-delete-cancel autofocus>やめる</button>
+    <button class="button button--danger" type="button" data-delete-ok>{{ icon('trash') }}削除する</button>
+  </div>
+</dialog>
+{% else %}
+<section class="empty">
+  <div class="lottie lottie--note" data-lottie="{{ url_for('static', filename='lottie/empty-note.json') }}" data-loop data-still="180" aria-hidden="true"></div>
+  <h1>やることは、まだありません</h1>
+  <p>思いついたことを、ひとつ書きとめてください。</p>
+  <a class="button" href="{{ url_for('main.add_task') }}">{{ icon('plus') }}やることを追加</a>
+</section>
+{% endif %}
 {% endblock %}
