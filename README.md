@@ -24,7 +24,8 @@ Each task has a name and a URL.
 
 ```
 app.py            Application factory (create_app)
-config.py         Settings (read from environment variables)
+config.py         Settings (read from environment variables and .env)
+.env.example      Sample .env
 extensions.py     SQLAlchemy instance
 routes.py         Blueprint and routes
 controllers/      Add, edit and delete logic
@@ -39,13 +40,14 @@ static/           CSS, JavaScript and Lottie animations
 ```bash
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install flask flask-sqlalchemy flask-migrate pymysql
+pip install flask flask-sqlalchemy flask-migrate pymysql python-dotenv
 
-export DATABASE_URL="mysql+pymysql://root:<password>@127.0.0.1:3306/flask_todolist"
-export FLASK_APP=app:create_app
+cp .env.example .env       # edit DATABASE_URL for your environment
 flask db upgrade           # create the tables
 python app.py              # http://127.0.0.1:5000
 ```
 
+Create the `flask_todolist` database in MySQL first.
+Settings are read from `.env`; environment variables of the same name take precedence.
 `DATABASE_URL` defaults to `mysql+pymysql://root@127.0.0.1:3306/flask_todolist`.
 Set `FLASK_SECRET_KEY` to keep sessions across restarts (a random key is used when it is unset).
