@@ -37,17 +37,32 @@ static/           CSS, JavaScript and Lottie animations
 
 ## Getting started
 
+### 1. Prepare the database
+
+Connect to MySQL as an administrative user such as `root`, then create a database and a user for the app.
+Replace `your_password` with a password of your own.
+
+```sql
+CREATE DATABASE flask_todolist CHARACTER SET utf8mb4;
+CREATE USER 'flask_todo'@'localhost' IDENTIFIED BY 'your_password';
+GRANT ALL ON flask_todolist.* TO 'flask_todo'@'localhost';
+```
+
+If you get `ERROR 1819`, the password does not meet the MySQL password policy. The default policy requires at least 8 characters, including an uppercase letter, a lowercase letter, a digit and a symbol.
+
+### 2. Run the app
+
 ```bash
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install flask flask-sqlalchemy flask-migrate pymysql python-dotenv
 
-cp .env.example .env       # edit DATABASE_URL for your environment
+cp .env.example .env       # replace your_password with the one from step 1
 flask db upgrade           # create the tables
 python app.py              # http://127.0.0.1:5000
 ```
 
-Create the `flask_todolist` database in MySQL first.
+If the password contains symbols such as `@` or `/`, URL-encode them in `DATABASE_URL` (for example, `@` becomes `%40`).
 Settings are read from `.env`; environment variables of the same name take precedence.
 `DATABASE_URL` defaults to `mysql+pymysql://root@127.0.0.1:3306/flask_todolist`.
 Set `FLASK_SECRET_KEY` to keep sessions across restarts (a random key is used when it is unset).

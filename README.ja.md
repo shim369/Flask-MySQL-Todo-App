@@ -37,17 +37,32 @@ static/           CSS・JavaScript・Lottieアニメーション
 
 ## 起動方法
 
+### 1. データベースを用意する
+
+MySQL に `root` などの管理ユーザーで接続し、アプリ用のデータベースとユーザーを作ります。
+`your_password` は自分で決めたパスワードに変えてください。
+
+```sql
+CREATE DATABASE flask_todolist CHARACTER SET utf8mb4;
+CREATE USER 'flask_todo'@'localhost' IDENTIFIED BY 'your_password';
+GRANT ALL ON flask_todolist.* TO 'flask_todo'@'localhost';
+```
+
+`ERROR 1819` が出たときは、MySQL のパスワードのルールを満たしていません。標準のルールでは、大文字・小文字・数字・記号を 1 つ以上ずつ含む 8 文字以上にします。
+
+### 2. アプリを起動する
+
 ```bash
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install flask flask-sqlalchemy flask-migrate pymysql python-dotenv
 
-cp .env.example .env       # DATABASE_URL を自分の環境に合わせて書きかえる
+cp .env.example .env       # your_password を 1 で決めたパスワードに書きかえる
 flask db upgrade           # テーブルを作る
 python app.py              # http://127.0.0.1:5000
 ```
 
-先に MySQL で `flask_todolist` データベースを作っておいてください。
+パスワードに `@` や `/` などの記号があるときは、`DATABASE_URL` の中では URL エンコードしてください(例: `@` → `%40`)。
 設定は `.env` から読みます。同じ名前の環境変数があるときは、環境変数を優先します。
 `DATABASE_URL` は省略すると `mysql+pymysql://root@127.0.0.1:3306/flask_todolist` になります。
 再起動してもセッションを保ちたい時は、`FLASK_SECRET_KEY` を設定してください(未設定ならランダムなキーを使います)。
