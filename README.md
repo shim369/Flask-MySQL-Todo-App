@@ -31,6 +31,7 @@ controllers/      Add, edit and delete logic
 models/task.py    Task model
 migrations/       Alembic migrations
 templates/        Jinja2 templates
+static/           CSS, JavaScript and Lottie animations
 ```
 
 ## Getting started

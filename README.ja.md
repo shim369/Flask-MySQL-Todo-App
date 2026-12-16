@@ -31,6 +31,7 @@ controllers/      追加・編集・削除の処理
 models/task.py    Task モデル
 migrations/       Alembic のマイグレーション
 templates/        Jinja2 テンプレート
+static/           CSS・JavaScript・Lottieアニメーション
 ```
 
 ## 起動方法
